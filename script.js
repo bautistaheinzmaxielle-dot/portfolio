@@ -11,7 +11,7 @@ const toast = document.getElementById("toast");
 let lastFocusedElement = null;
 let toastTimer = 0;
 const profileImageData = {
-  src: null,
+  src: "assets/images/profile/profile.webp",
   alt: "Portrait of Heinz Maxielle M. Bautista"
 };
 

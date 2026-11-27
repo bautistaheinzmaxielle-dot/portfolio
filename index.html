@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Portfolio of Heinz Maxielle Bautista — BSIT student and developer building web, mobile, and IoT systems." />
+  <title>Heinz Maxielle Bautista | Portfolio</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="noise"></div>
+  <div class="cursor-glow" id="cursorGlow"></div>
+
+  <header class="site-header">
+    <a href="#home" class="brand" aria-label="Go to home">
+      <span class="brand-mark">H</span>
+      <span class="brand-text">HEINZ<span>.</span></span>
+    </a>
+
+    <nav class="nav" id="nav">
+      <a href="#home" class="nav-link active">Home</a>
+      <a href="#projects" class="nav-link">Projects</a>
+      <a href="#about" class="nav-link">About</a>
+      <a href="#skills" class="nav-link">Skills</a>
+      <a href="#contact" class="nav-link">Contact</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="icon-btn" id="themeToggle" aria-label="Toggle theme" title="Toggle light/dark mode">
+        <span class="theme-icon">☼</span>
+      </button>
+      <button class="menu-btn" id="menuBtn" aria-label="Open navigation">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero section" id="home">
+      <div class="hero-grid">
+        <div class="hero-copy reveal">
+          <div class="eyebrow">
+            <span class="status-dot"></span>
+            AVAILABLE FOR OPPORTUNITIES
+          </div>
+
+          <p class="hero-kicker">BSIT STUDENT · DEVELOPER · BUILDER</p>
+
+          <h1>
+            I BUILD
+            <span class="outline-word">SYSTEMS</span>
+            THAT <span class="accent-word">WORK.</span>
+          </h1>
+
+          <p class="hero-description">
+            I’m Heinz Maxielle Bautista, a BSIT student focused on practical
+            web, mobile, IoT, and hardware-software projects—from interface to backend to real-world integration.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary magnetic" href="#projects">
+              View my work
+              <span>↗</span>
+            </a>
+            <a class="btn btn-ghost magnetic" href="#contact">
+              Let’s connect
+            </a>
+          </div>
+
+          <div class="hero-meta">
+            <div>
+              <strong>05+</strong>
+              <span>Featured Projects</span>
+            </div>
+            <div>
+              <strong>WEB</strong>
+              <span>Laravel · JS · DB</span>
+            </div>
+            <div>
+              <strong>IOT</strong>
+              <span>ESP32 · Arduino</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal">
+          <div class="visual-frame tilt-card" data-tilt-strength="8">
+            <div class="visual-topbar">
+              <span class="window-dot"></span>
+              <span class="window-dot"></span>
+              <span class="window-dot"></span>
+              <span class="visual-label">portfolio://heinz</span>
+            </div>
+
+            <div class="visual-content">
+              <div class="visual-number">01</div>
+              <p class="visual-mini">CURRENT FOCUS</p>
+              <h2>BUILDING<br><span>REAL</span><br>SYSTEMS.</h2>
+
+              <div class="orbit orbit-one"></div>
+              <div class="orbit orbit-two"></div>
+              <div class="visual-cross cross-one">+</div>
+              <div class="visual-cross cross-two">+</div>
+
+              <div class="visual-stack">
+                <span>WEB</span>
+                <span>MOBILE</span>
+                <span>IOT</span>
+                <span>DATABASE</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <a class="scroll-hint" href="#projects">
+        <span>SCROLL TO EXPLORE</span>
+        <i></i>
+      </a>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="projects section" id="projects">
+      <div class="section-heading reveal">
+        <div>
+          <p class="section-index">02 / PROJECTS</p>
+          <h2>SELECTED <span>WORK.</span></h2>
+        </div>
+        <p class="section-intro">
+          Projects that show how I approach software, hardware, data, and system integration.
+        </p>
+      </div>
+
+      <div class="project-toolbar reveal">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="web">Web</button>
+        <button class="filter-btn" data-filter="mobile">Mobile</button>
+        <button class="filter-btn" data-filter="iot">IoT</button>
+      </div>
+
+      <div class="project-grid">
+        <article class="project-card tilt-card reveal" data-category="iot" data-project="compostguard">
+          <div class="project-top">
+            <span class="project-no">01</span>
+            <span class="project-type">IOT / CAPSTONE</span>
+          </div>
+          <div class="project-art art-compost">
+            <span class="art-label">ESP32</span>
+            <span class="art-ring"></span>
+            <span class="art-grid"></span>
+          </div>
+          <div class="project-content">
+            <h3>CompostGuard</h3>
+            <p>IoT compost monitoring and automation system combining sensors, Firebase, mobile control, and real hardware integration.</p>
+            <div class="tags">
+              <span>ESP32</span><span>Firebase</span><span>Flutter</span><span>IoT</span>
+            </div>
+            <button class="project-open">View project <span>↗</span></button>
+          </div>
+        </article>
+
+        <article class="project-card tilt-card reveal" data-category="web" data-project="repoxplore">
+          <div class="project-top">
+            <span class="project-no">02</span>
+            <span class="project-type">WEB APP</span>
+          </div>
+          <div class="project-art art-repo">
+            <span class="repo-search"></span>
+            <span class="repo-line"></span>
+            <span class="repo-line short"></span>
+            <span class="repo-card"></span>
+          </div>
+          <div class="project-content">
+            <h3>RepoXplore</h3>
+            <p>Research repository web application built for uploading, reviewing, browsing, and searching academic research.</p>
+            <div class="tags">
+              <span>Laravel</span><span>PostgreSQL</span><span>Next.js</span><span>MUI</span>
+            </div>
+            <button class="project-open">View project <span>↗</span></button>
+          </div>
+        </article>
+
+        <article class="project-card tilt-card reveal" data-category="web" data-project="bowlandbrew">
+          <div class="project-top">
+            <span class="project-no">03</span>
+            <span class="project-type">POS / MANAGEMENT</span>
+          </div>
+          <div class="project-art art-pos">
+            <span class="pos-screen"></span>
+            <span class="pos-bar"></span>
+            <span class="pos-block one"></span>
+            <span class="pos-block two"></span>
+            <span class="pos-block three"></span>
+          </div>
+          <div class="project-content">
+            <h3>Bowl &amp; Brew FoodHub</h3>
+            <p>Café POS and management system covering orders, inventory, staff roles, suppliers, receipts, and reports.</p>
+            <div class="tags">
+              <span>PHP</span><span>MySQL</span><span>POS</span><span>CRUD</span>
+            </div>
+            <button class="project-open">View project <span>↗</span></button>
+          </div>
+        </article>
+
+        <article class="project-card tilt-card reveal" data-category="mobile" data-project="sarisari">
+          <div class="project-top">
+            <span class="project-no">04</span>
+            <span class="project-type">MOBILE APP</span>
+          </div>
+          <div class="project-art art-mobile">
+            <span class="phone-shell">
+              <span class="phone-notch"></span>
+              <span class="phone-row"></span>
+              <span class="phone-row short"></span>
+              <span class="phone-button"></span>
+            </span>
+          </div>
+          <div class="project-content">
+            <h3>Sari-Sari Store Manager</h3>
+            <p>A Flutter-based store management application created to organize common sari-sari store operations and data.</p>
+            <div class="tags">
+              <span>Flutter</span><span>Dart</span><span>Mobile</span>
+            </div>
+            <button class="project-open">View project <span>↗</span></button>
+          </div>
+        </article>
+
+        <article class="project-card tilt-card reveal" data-category="iot" data-project="arduino">
+          <div class="project-top">
+            <span class="project-no">05</span>
+            <span class="project-type">HARDWARE / PROTOTYPES</span>
+          </div>
+          <div class="project-art art-arduino">
+            <span class="board"></span>
+            <span class="board-chip"></span>
+            <span class="pin-row p1"></span>
+            <span class="pin-row p2"></span>
+            <span class="wire w1"></span>
+            <span class="wire w2"></span>
+          </div>
+          <div class="project-content">
+            <h3>Simple Arduino Projects</h3>
+            <p>Small hardware prototypes built to practice microcontroller logic, sensors, outputs, and basic embedded-system integration.</p>
+            <div class="tags">
+              <span>Arduino</span><span>C/C++</span><span>Sensors</span>
+            </div>
+            <button class="project-open">View project <span>↗</span></button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="about section" id="about">
+      <div class="section-heading reveal">
+        <div>
+          <p class="section-index">03 / ABOUT</p>
+          <h2>MORE THAN<br><span>JUST CODE.</span></h2>
+        </div>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-panel reveal">
+          <p class="big-copy">
+            I like understanding how the whole system works—
+            <span>not just one screen or one function.</span>
+          </p>
+        </div>
+
+        <div class="about-copy reveal">
+          <p>
+            I’m a Bachelor of Science in Information Technology student at
+            Buenavista Community College. My projects span web development,
+            mobile applications, databases, networking fundamentals, Arduino,
+            and IoT automation.
+          </p>
+          <p>
+            I enjoy projects where software connects to real workflows or real hardware.
+            That means thinking about the interface, data flow, backend logic, user experience,
+            and the physical components when needed.
+          </p>
+
+          <div class="about-facts">
+            <div>
+              <span>EDUCATION</span>
+              <strong>BS Information Technology</strong>
+            </div>
+            <div>
+              <span>LOCATION</span>
+              <strong>Inabanga, Bohol</strong>
+            </div>
+            <div>
+              <span>EXPECTED GRADUATION</span>
+              <strong>2026</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section class="skills section" id="skills">
+      <div class="section-heading reveal">
+        <div>
+          <p class="section-index">04 / SKILLS</p>
+          <h2>TOOLS I <span>WORK WITH.</span></h2>
+        </div>
+      </div>
+
+      <div class="skills-grid">
+        <div class="skill-group reveal">
+          <span class="skill-number">01</span>
+          <h3>Frontend</h3>
+          <div class="skill-list">
+            <span>HTML</span>
+            <span>CSS</span>
+            <span>JavaScript</span>
+            <span>Flutter</span>
+            <span>Dart</span>
+            <span>MUI</span>
+          </div>
+        </div>
+
+        <div class="skill-group reveal">
+          <span class="skill-number">02</span>
+          <h3>Backend &amp; Data</h3>
+          <div class="skill-list">
+            <span>Laravel</span>
+            <span>PHP</span>
+            <span>Firebase</span>
+            <span>PostgreSQL</span>
+            <span>MySQL</span>
+            <span>Python</span>
+          </div>
+        </div>
+
+        <div class="skill-group reveal">
+          <span class="skill-number">03</span>
+          <h3>Hardware &amp; Tools</h3>
+          <div class="skill-list">
+            <span>ESP32</span>
+            <span>Arduino</span>
+            <span>Git</span>
+            <span>Networking Basics</span>
+            <span>Hardware Troubleshooting</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact section" id="contact">
+      <div class="contact-card reveal">
+        <p class="section-index">05 / CONTACT</p>
+        <h2>GOT AN IDEA?<br><span>LET’S BUILD IT.</span></h2>
+        <p>
+          I’m open to internships, collaboration, school projects, and opportunities
+          where I can keep learning while building practical systems.
+        </p>
+
+        <div class="contact-actions">
+          <a class="btn btn-primary magnetic" href="mailto:bautistaheinzmaxielle@gmail.com">
+            Send me an email <span>↗</span>
+          </a>
+          <button class="btn btn-ghost magnetic" id="copyEmail">
+            Copy email
+          </button>
+        </div>
+
+        <div class="contact-email">bautistaheinzmaxielle@gmail.com</div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>© 2026 HEINZ MAXIELLE BAUTISTA</span>
+    <span>DESIGNED &amp; BUILT WITH HTML · CSS · JS</span>
+    <a href="#home">BACK TO TOP ↑</a>
+  </footer>
+
+  <!-- PROJECT MODAL -->
+  <div class="modal" id="projectModal" aria-hidden="true">
+    <div class="modal-backdrop" data-close-modal></div>
+
+    <div class="modal-panel">
+      <button class="modal-close" data-close-modal aria-label="Close project details">×</button>
+      <p class="modal-index" id="modalIndex">PROJECT 01</p>
+      <h2 id="modalTitle">Project title</h2>
+      <p class="modal-description" id="modalDescription"></p>
+
+      <div class="modal-columns">
+        <div>
+          <span class="modal-label">STACK</span>
+          <div class="modal-tags" id="modalTags"></div>
+        </div>
+        <div>
+          <span class="modal-label">WHAT IT SHOWS</span>
+          <p id="modalFocus"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Email copied.</div>
+
+  <script src="script.js"></script>
+</body>
+</html>

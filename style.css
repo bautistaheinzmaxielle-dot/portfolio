@@ -1650,6 +1650,47 @@ footer a:hover {
   margin-top: 12px;
 }
 
+.modal-gallery-section {
+  margin-top: 30px;
+  padding-top: 28px;
+  border-top: 1px solid var(--line);
+}
+
+.modal-gallery-section[hidden] {
+  display: none;
+}
+
+.modal-gallery {
+  margin-top: 14px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.modal-gallery figure {
+  margin: 0;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--bg);
+}
+
+.modal-gallery img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: contain;
+  background: var(--bg);
+}
+
+.modal-gallery figcaption {
+  padding: 10px 12px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: .72rem;
+  line-height: 1.45;
+}
+
 .modal-links {
   display: flex;
   flex-wrap: wrap;
@@ -1813,6 +1854,10 @@ footer a:hover {
   }
 
   .modal-columns {
+    grid-template-columns: 1fr;
+  }
+
+  .modal-gallery {
     grid-template-columns: 1fr;
   }
 

@@ -25,7 +25,14 @@ const projectData = [
     technologies: ["Flutter", "Dart", "ESP32", "Firebase", "C++"],
     projectType: "Group capstone project",
     artClass: "art-compost",
-    screenshot: null,
+    screenshot: "assets/images/projects/compostguard/monitor-dashboard.webp",
+    screenshotAlt: "CompostGuard mobile dashboard showing compost progress and live sensor monitoring",
+    screenshots: [
+      { src: "assets/images/projects/compostguard/monitor-dashboard.webp", alt: "CompostGuard mobile dashboard showing compost progress and live sensor monitoring", caption: "Sensor monitoring and compost progress" },
+      { src: "assets/images/projects/compostguard/actuator-controls.webp", alt: "CompostGuard actuator controls for the mixer motor, fan, and water pump", caption: "Actuator controls" },
+      { src: "assets/images/projects/compostguard/camera-monitoring.webp", alt: "CompostGuard visual monitoring screen with camera stream controls", caption: "Camera monitoring" },
+      { src: "assets/images/projects/compostguard/system-status.webp", alt: "CompostGuard system screen showing machine status and device management", caption: "System status" }
+    ],
     repositoryUrl: null,
     liveUrl: null,
     contributions: null
@@ -39,7 +46,13 @@ const projectData = [
     technologies: ["Next.js", "React", "Laravel", "PHP", "PostgreSQL"],
     projectType: null,
     artClass: "art-repo",
-    screenshot: null,
+    screenshot: "assets/images/projects/repoxplore/research-browse-search.webp",
+    screenshotAlt: "RepoXplore research browsing page with search and academic filters",
+    screenshots: [
+      { src: "assets/images/projects/repoxplore/research-browse-search.webp", alt: "RepoXplore research browsing page with search and academic filters", caption: "Research browsing and search" },
+      { src: "assets/images/projects/repoxplore/research-detail-question.webp", alt: "RepoXplore test research detail showing a source-linked question and answer", caption: "Research detail and source-linked question" },
+      { src: "assets/images/projects/repoxplore/student-dashboard-test.webp", alt: "RepoXplore student workspace displaying a clearly labelled test research record", caption: "Student workspace test record" }
+    ],
     repositoryUrl: null,
     liveUrl: null,
     contributions: null
@@ -53,7 +66,11 @@ const projectData = [
     technologies: ["React", "TypeScript", "Vite", "Tailwind CSS", "PHP", "MariaDB", "PWA"],
     projectType: "Personal project",
     artClass: "art-skydrive",
-    screenshot: null,
+    screenshot: "assets/images/projects/skydrive-garage/diagnostics-test-case.webp",
+    screenshotAlt: "Skydrive Garage V3 diagnostics interface displaying a QA browser test case",
+    screenshots: [
+      { src: "assets/images/projects/skydrive-garage/diagnostics-test-case.webp", alt: "Skydrive Garage V3 diagnostics interface displaying a QA browser test case", caption: "Diagnostics QA test case" }
+    ],
     repositoryUrl: null,
     liveUrl: null,
     contributions: null
@@ -67,7 +84,12 @@ const projectData = [
     technologies: ["HTML", "CSS", "JavaScript", "PHP", "MySQL"],
     projectType: null,
     artClass: "art-pos",
-    screenshot: null,
+    screenshot: "assets/images/projects/bowl-and-brew/demo-dashboard.webp",
+    screenshotAlt: "Bowl and Brew FoodHub demonstration dashboard with sales, kitchen, and stock summaries",
+    screenshots: [
+      { src: "assets/images/projects/bowl-and-brew/demo-dashboard.webp", alt: "Bowl and Brew FoodHub demonstration dashboard with sales, kitchen, and stock summaries", caption: "Authorized demonstration dashboard" },
+      { src: "assets/images/projects/bowl-and-brew/staff-sign-in.webp", alt: "Bowl and Brew FoodHub staff sign-in page", caption: "Public staff sign-in page" }
+    ],
     repositoryUrl: null,
     liveUrl: "https://bowl-and-brew.onrender.com",
     contributions: null
@@ -439,6 +461,30 @@ function openProject(projectKey) {
     span.textContent = tag;
     tagsWrap.appendChild(span);
   });
+
+  const gallerySection = document.getElementById("modalGallerySection");
+  const gallery = document.getElementById("modalGallery");
+  gallery.replaceChildren();
+
+  if (data.screenshots?.length) {
+    data.screenshots.forEach(screenshot => {
+      const figure = document.createElement("figure");
+      const image = document.createElement("img");
+      const caption = document.createElement("figcaption");
+
+      image.src = screenshot.src;
+      image.alt = screenshot.alt;
+      image.loading = "lazy";
+      image.decoding = "async";
+      image.addEventListener("error", () => figure.remove(), { once: true });
+      caption.textContent = screenshot.caption;
+      figure.append(image, caption);
+      gallery.appendChild(figure);
+    });
+    gallerySection.hidden = false;
+  } else {
+    gallerySection.hidden = true;
+  }
 
   document.getElementById("modalLinks").innerHTML =
     projectLinks(data, "btn btn-ghost");

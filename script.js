@@ -8,53 +8,121 @@ const cursorGlow = document.getElementById("cursorGlow");
 const modal = document.getElementById("projectModal");
 const toast = document.getElementById("toast");
 
-const projectData = {
-  compostguard: {
-    index: "PROJECT 01",
+const projectData = [
+  {
+    id: "compostguard",
     title: "CompostGuard",
-    description:
-      "An IoT-based compost monitoring and automation project designed to connect environmental sensing, remote monitoring, and hardware control in one working system.",
-    tags: ["ESP32", "ESP32-CAM", "Firebase", "Flutter", "Sensors", "IoT"],
-    focus:
-      "End-to-end integration: sensor data, Firebase communication, mobile monitoring, actuator control, and physical hardware planning."
+    categories: ["iot", "mobile"],
+    categoryLabel: "IoT / Mobile / Capstone",
+    description: "An IoT-based composting system that combines environmental monitoring, automated actuator control, real-time sensor data, and mobile application integration.",
+    technologies: ["Flutter", "Dart", "ESP32", "Firebase", "C++"],
+    projectType: "Group capstone project",
+    artClass: "art-compost",
+    screenshot: null,
+    repositoryUrl: null,
+    liveUrl: null,
+    contributions: null
   },
-  repoxplore: {
-    index: "PROJECT 02",
+  {
+    id: "repoxplore",
     title: "RepoXplore",
-    description:
-      "A research repository web application for organizing academic papers with uploading, metadata, search, browsing, reviewer approval, and repository management.",
-    tags: ["Laravel", "PostgreSQL", "Next.js", "MUI", "PWA"],
-    focus:
-      "Full-stack web architecture, database-backed workflows, authentication, CRUD, research discovery, and offline-ready planning."
+    categories: ["web"],
+    categoryLabel: "Full-Stack Web / Academic Research",
+    description: "A full-stack web application for organizing, uploading, reviewing, searching, and accessing academic research documents.",
+    technologies: ["Next.js", "React", "Laravel", "PHP", "PostgreSQL"],
+    projectType: null,
+    artClass: "art-repo",
+    screenshot: null,
+    repositoryUrl: null,
+    liveUrl: null,
+    contributions: null
   },
-  bowlandbrew: {
-    index: "PROJECT 03",
+  {
+    id: "skydrive",
+    title: "Skydrive Garage V3",
+    categories: ["web"],
+    categoryLabel: "Full-Stack Web / Personal",
+    description: "A motorcycle maintenance and diagnostics application developed to manage service records, maintenance schedules, installed components, OEM parts references, and diagnostic cases.",
+    technologies: ["React", "TypeScript", "Vite", "Tailwind CSS", "PHP", "MariaDB", "PWA"],
+    projectType: "Personal project",
+    artClass: "art-skydrive",
+    screenshot: null,
+    repositoryUrl: null,
+    liveUrl: null,
+    contributions: null
+  },
+  {
+    id: "bowlandbrew",
     title: "Bowl & Brew FoodHub",
-    description:
-      "A café point-of-sale and management system covering customer orders, inventory, suppliers, products, employees, receipts, and reporting.",
-    tags: ["PHP", "MySQL", "POS", "Inventory", "CRUD"],
-    focus:
-      "Business workflow modeling, stock-aware transactions, role-based operations, database integration, and reporting."
-  },
-  sarisari: {
-    index: "PROJECT 04",
-    title: "Sari-Sari Store Manager",
-    description:
-      "A Flutter-based store management application built as a practical mobile project for organizing small-store operations and data.",
-    tags: ["Flutter", "Dart", "Mobile UI"],
-    focus:
-      "Mobile application structure, interface design, forms, records, and practical business-process modeling."
-  },
-  arduino: {
-    index: "PROJECT 05",
-    title: "Simple Arduino Projects",
-    description:
-      "A collection of small Arduino builds used to practice microcontroller programming, sensor input, output control, and simple embedded-system logic.",
-    tags: ["Arduino", "C/C++", "Sensors", "Electronics"],
-    focus:
-      "Basic embedded programming, hardware wiring, sensors, outputs, and hands-on prototyping."
+    categories: ["web"],
+    categoryLabel: "Web / POS / Inventory",
+    description: "A café management system that integrates order processing, point-of-sale transactions, inventory tracking, recipe-based stock deductions, and sales reporting.",
+    technologies: ["HTML", "CSS", "JavaScript", "PHP", "MySQL"],
+    projectType: null,
+    artClass: "art-pos",
+    screenshot: null,
+    repositoryUrl: null,
+    liveUrl: "https://bowl-and-brew.onrender.com",
+    contributions: null
   }
-};
+];
+
+function renderProjectArt(project) {
+  const art = {
+    compostguard: '<span class="art-label">ESP32</span><span class="art-ring"></span><span class="art-grid"></span>',
+    repoxplore: '<span class="repo-search"></span><span class="repo-line"></span><span class="repo-line short"></span><span class="repo-card"></span>',
+    skydrive: '<span class="garage-wheel wheel-one"></span><span class="garage-wheel wheel-two"></span><span class="garage-frame"></span><span class="garage-line"></span>',
+    bowlandbrew: '<span class="pos-screen"></span><span class="pos-bar"></span><span class="pos-block one"></span><span class="pos-block two"></span><span class="pos-block three"></span>'
+  };
+
+  return art[project.id] || "";
+}
+
+function projectLinks(project, className) {
+  const links = [];
+
+  if (project.repositoryUrl) {
+    links.push(`<a class="${className}" href="${project.repositoryUrl}" target="_blank" rel="noreferrer">Repository <span>↗</span></a>`);
+  }
+
+  if (project.liveUrl) {
+    links.push(`<a class="${className}" href="${project.liveUrl}" target="_blank" rel="noreferrer">Live demo <span>↗</span></a>`);
+  }
+
+  return links.join("");
+}
+
+function renderProjects() {
+  const grid = document.getElementById("projectGrid");
+
+  grid.innerHTML = projectData.map((project, index) => `
+    <article class="project-card tilt-card reveal" data-category="${project.categories.join(" ")}" data-project="${project.id}">
+      <div class="project-top">
+        <span class="project-no">${String(index + 1).padStart(2, "0")}</span>
+        <span class="project-type">${project.categoryLabel}</span>
+      </div>
+      <div class="project-art ${project.artClass}" aria-hidden="true">
+        ${renderProjectArt(project)}
+      </div>
+      <div class="project-content">
+        <h3>${project.title}</h3>
+        <p>${project.description}</p>
+        <div class="tags">
+          ${project.technologies.map(technology => `<span>${technology}</span>`).join("")}
+        </div>
+        <div class="project-actions">
+          <button class="project-open">View project <span>↗</span></button>
+          ${projectLinks(project, "project-link")}
+        </div>
+      </div>
+    </article>
+  `).join("");
+
+  document.getElementById("projectCount").textContent =
+    String(projectData.length).padStart(2, "0");
+}
+
+renderProjects();
 
 /* THEME */
 const savedTheme = localStorage.getItem("heinz-theme");
@@ -147,7 +215,8 @@ filterBtns.forEach(btn => {
     projectCards.forEach(card => {
       card.classList.toggle(
         "hidden",
-        filter !== "all" && card.dataset.category !== filter
+        filter !== "all" &&
+          !card.dataset.category.split(" ").includes(filter)
       );
     });
   });
@@ -222,12 +291,12 @@ document.querySelectorAll(".magnetic").forEach(button => {
 
 /* PROJECT MODAL */
 function openProject(projectKey) {
-  const data = projectData[projectKey];
+  const data = projectData.find(project => project.id === projectKey);
 
   if (!data) return;
 
   document.getElementById("modalIndex").textContent =
-    data.index;
+    `PROJECT ${String(projectData.indexOf(data) + 1).padStart(2, "0")}`;
 
   document.getElementById("modalTitle").textContent =
     data.title;
@@ -235,19 +304,22 @@ function openProject(projectKey) {
   document.getElementById("modalDescription").textContent =
     data.description;
 
-  document.getElementById("modalFocus").textContent =
-    data.focus;
+  document.getElementById("modalDetails").textContent =
+    data.projectType || data.categoryLabel;
 
   const tagsWrap =
     document.getElementById("modalTags");
 
   tagsWrap.innerHTML = "";
 
-  data.tags.forEach(tag => {
+  data.technologies.forEach(tag => {
     const span = document.createElement("span");
     span.textContent = tag;
     tagsWrap.appendChild(span);
   });
+
+  document.getElementById("modalLinks").innerHTML =
+    projectLinks(data, "btn btn-ghost");
 
   modal.classList.add("open");
   modal.setAttribute("aria-hidden", "false");

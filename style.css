@@ -801,6 +801,52 @@ body:hover .cursor-glow {
   writing-mode: vertical-rl;
 }
 
+.art-skydrive .garage-wheel {
+  position: absolute;
+  bottom: 48px;
+  width: 78px;
+  height: 78px;
+  border: 12px solid var(--text);
+  border-radius: 50%;
+  opacity: .8;
+}
+
+.art-skydrive .wheel-one { left: 16%; }
+.art-skydrive .wheel-two { right: 16%; }
+
+.art-skydrive .garage-frame {
+  position: absolute;
+  left: 27%;
+  right: 27%;
+  bottom: 92px;
+  height: 76px;
+  border-left: 12px solid var(--red);
+  border-bottom: 12px solid var(--red);
+  transform: skewX(-28deg);
+}
+
+.art-skydrive .garage-line {
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  top: 54px;
+  height: 2px;
+  background: var(--red);
+  box-shadow: 0 14px 0 var(--red), 0 28px 0 var(--red);
+}
+
+.art-skydrive::after {
+  content: "V3";
+  position: absolute;
+  right: 9%;
+  top: 22%;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--red);
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 4rem;
+  font-weight: 700;
+}
+
 .art-mobile .phone-shell {
   position: absolute;
   width: 140px;
@@ -938,6 +984,21 @@ body:hover .cursor-glow {
   color: var(--red);
 }
 
+.project-actions {
+  display: grid;
+  gap: 12px;
+}
+
+.project-link {
+  display: flex;
+  justify-content: space-between;
+  color: var(--red);
+  font-size: .78rem;
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
 .about-grid {
   max-width: 1500px;
   margin: 0 auto;
@@ -1034,6 +1095,12 @@ body:hover .cursor-glow {
   border: 1px solid var(--line);
   color: var(--muted);
   font-size: .78rem;
+}
+
+.skill-pending {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.7;
 }
 
 .contact-card {
@@ -1186,6 +1253,13 @@ footer a:hover {
 
 .modal-tags {
   margin-top: 12px;
+}
+
+.modal-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
 }
 
 .toast {

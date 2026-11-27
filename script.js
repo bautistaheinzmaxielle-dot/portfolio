@@ -6,7 +6,10 @@ const nav = document.getElementById("nav");
 const navLinks = [...document.querySelectorAll(".nav-link")];
 const cursorGlow = document.getElementById("cursorGlow");
 const modal = document.getElementById("projectModal");
+const modalPanel = modal.querySelector(".modal-panel");
 const toast = document.getElementById("toast");
+let lastFocusedElement = null;
+let toastTimer = 0;
 const profileImageData = {
   src: null,
   alt: "Portrait of Heinz Maxielle M. Bautista"
@@ -121,7 +124,7 @@ function renderProjects() {
           ${project.technologies.map(technology => `<span>${technology}</span>`).join("")}
         </div>
         <div class="project-actions">
-          <button class="project-open">View project <span>↗</span></button>
+          <button class="project-open" type="button">View project <span>↗</span></button>
           ${projectLinks(project, "project-link")}
         </div>
       </div>
@@ -171,6 +174,7 @@ function updateThemeIcon() {
   themeIcon.textContent = isLight ? "☾" : "☼";
   themeToggle.setAttribute("aria-pressed", String(!isLight));
   themeToggle.setAttribute("aria-label", isLight ? "Switch to dark theme" : "Switch to light theme");
+  themeToggle.title = isLight ? "Switch to dark theme" : "Switch to light theme";
 }
 updateThemeIcon();
 
@@ -184,6 +188,13 @@ themeToggle.addEventListener("click", () => {
 });
 
 /* MOBILE NAV */
+function closeNavigation() {
+  menuBtn.classList.remove("active");
+  nav.classList.remove("open");
+  menuBtn.setAttribute("aria-expanded", "false");
+  menuBtn.setAttribute("aria-label", "Open navigation");
+}
+
 menuBtn.addEventListener("click", () => {
   menuBtn.classList.toggle("active");
   nav.classList.toggle("open");
@@ -194,35 +205,71 @@ menuBtn.addEventListener("click", () => {
 
 navLinks.forEach(link => {
   link.addEventListener("click", () => {
-    menuBtn.classList.remove("active");
-    nav.classList.remove("open");
-    menuBtn.setAttribute("aria-expanded", "false");
-    menuBtn.setAttribute("aria-label", "Open navigation");
+    closeNavigation();
   });
 });
 
 /* CURSOR GLOW */
-window.addEventListener("pointermove", e => {
-  cursorGlow.style.left = `${e.clientX}px`;
-  cursorGlow.style.top = `${e.clientY}px`;
-});
+const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+const finePointerQuery = window.matchMedia("(hover: hover) and (pointer: fine)");
+let cursorFrame = 0;
+let cursorX = -500;
+let cursorY = -500;
+
+function updateCursorPosition() {
+  cursorGlow.style.setProperty("--cursor-x", `${cursorX}px`);
+  cursorGlow.style.setProperty("--cursor-y", `${cursorY}px`);
+  cursorFrame = 0;
+}
+
+window.addEventListener("pointermove", event => {
+  if (reducedMotionQuery.matches || !finePointerQuery.matches) return;
+
+  cursorX = event.clientX;
+  cursorY = event.clientY;
+
+  if (!cursorFrame) {
+    cursorFrame = requestAnimationFrame(updateCursorPosition);
+  }
+}, { passive: true });
 
 /* REVEAL */
-const revealObserver = new IntersectionObserver(
-  entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("visible");
-        revealObserver.unobserve(entry.target);
-      }
-    });
-  },
-  { threshold: 0.12 }
-);
+const revealElements = [
+  ...document.querySelectorAll(".reveal:not(.hero-copy):not(.hero-visual)")
+];
 
-document.querySelectorAll(".reveal").forEach(el => {
-  revealObserver.observe(el);
-});
+function showRevealElement(element) {
+  element.classList.remove("reveal-pending");
+  element.classList.add("visible");
+}
+
+if (reducedMotionQuery.matches || !("IntersectionObserver" in window)) {
+  revealElements.forEach(showRevealElement);
+} else {
+  revealElements.forEach(element => element.classList.add("reveal-pending"));
+
+  const revealFallback = window.setTimeout(() => {
+    revealElements.forEach(showRevealElement);
+  }, 8000);
+
+  const revealObserver = new IntersectionObserver(
+    entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          showRevealElement(entry.target);
+          revealObserver.unobserve(entry.target);
+        }
+      });
+
+      if (!document.querySelector(".reveal-pending")) {
+        window.clearTimeout(revealFallback);
+      }
+    },
+    { threshold: 0.12 }
+  );
+
+  revealElements.forEach(element => revealObserver.observe(element));
+}
 
 /* ACTIVE NAV */
 const sections = [...document.querySelectorAll("main section[id]")];
@@ -233,10 +280,13 @@ const sectionObserver = new IntersectionObserver(
       if (!entry.isIntersecting) return;
 
       navLinks.forEach(link => {
-        link.classList.toggle(
-          "active",
-          link.getAttribute("href") === `#${entry.target.id}`
-        );
+        const isActive = link.getAttribute("href") === `#${entry.target.id}`;
+        link.classList.toggle("active", isActive);
+        if (isActive) {
+          link.setAttribute("aria-current", "page");
+        } else {
+          link.removeAttribute("aria-current");
+        }
       });
     });
   },
@@ -253,8 +303,12 @@ const projectCards = [...document.querySelectorAll(".project-card")];
 
 filterBtns.forEach(btn => {
   btn.addEventListener("click", () => {
-    filterBtns.forEach(b => b.classList.remove("active"));
+    filterBtns.forEach(b => {
+      b.classList.remove("active");
+      b.setAttribute("aria-pressed", "false");
+    });
     btn.classList.add("active");
+    btn.setAttribute("aria-pressed", "true");
 
     const filter = btn.dataset.filter;
 
@@ -273,7 +327,7 @@ const tiltCards = [...document.querySelectorAll(".tilt-card")];
 
 tiltCards.forEach(card => {
   card.addEventListener("pointermove", e => {
-    if (window.matchMedia("(pointer: coarse)").matches) return;
+    if (reducedMotionQuery.matches || !finePointerQuery.matches) return;
 
     const rect = card.getBoundingClientRect();
 
@@ -310,7 +364,7 @@ tiltCards.forEach(card => {
 /* MAGNETIC BUTTONS */
 document.querySelectorAll(".magnetic").forEach(button => {
   button.addEventListener("pointermove", e => {
-    if (window.matchMedia("(pointer: coarse)").matches) return;
+    if (reducedMotionQuery.matches || !finePointerQuery.matches) return;
 
     const rect = button.getBoundingClientRect();
 
@@ -325,7 +379,7 @@ document.querySelectorAll(".magnetic").forEach(button => {
       rect.height / 2;
 
     button.style.transform = `
-      translate(${x * 0.08}px, ${y * 0.08}px)
+      translate(${x * 0.06}px, ${y * 0.06}px)
       translateY(-2px)
     `;
   });
@@ -333,6 +387,28 @@ document.querySelectorAll(".magnetic").forEach(button => {
   button.addEventListener("pointerleave", () => {
     button.style.transform = "";
   });
+});
+
+function resetPointerEffects() {
+  if (cursorFrame) {
+    cancelAnimationFrame(cursorFrame);
+    cursorFrame = 0;
+  }
+
+  cursorGlow.style.setProperty("--cursor-x", "-500px");
+  cursorGlow.style.setProperty("--cursor-y", "-500px");
+  tiltCards.forEach(card => { card.style.transform = ""; });
+  document.querySelectorAll(".magnetic").forEach(button => {
+    button.style.transform = "";
+  });
+}
+
+reducedMotionQuery.addEventListener("change", event => {
+  if (event.matches) resetPointerEffects();
+});
+
+finePointerQuery.addEventListener("change", event => {
+  if (!event.matches) resetPointerEffects();
 });
 
 /* PROJECT MODAL */
@@ -367,15 +443,33 @@ function openProject(projectKey) {
   document.getElementById("modalLinks").innerHTML =
     projectLinks(data, "btn btn-ghost");
 
+  lastFocusedElement = document.activeElement;
   modal.classList.add("open");
   modal.setAttribute("aria-hidden", "false");
   body.classList.add("modal-open");
+
+  requestAnimationFrame(() => {
+    modal.querySelector(".modal-close").focus();
+  });
 }
 
 function closeModal() {
+  if (!modal.classList.contains("open")) return;
+
   modal.classList.remove("open");
   modal.setAttribute("aria-hidden", "true");
   body.classList.remove("modal-open");
+
+  if (lastFocusedElement instanceof HTMLElement) {
+    lastFocusedElement.focus();
+  }
+  lastFocusedElement = null;
+}
+
+function modalFocusableElements() {
+  return [...modalPanel.querySelectorAll(
+    'a[href], button:not([disabled]), input:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+  )].filter(element => !element.hidden);
 }
 
 projectCards.forEach(card => {
@@ -395,9 +489,37 @@ document
     el.addEventListener("click", closeModal);
   });
 
-window.addEventListener("keydown", e => {
-  if (e.key === "Escape") {
-    closeModal();
+window.addEventListener("keydown", event => {
+  if (modal.classList.contains("open")) {
+    if (event.key === "Escape") {
+      event.preventDefault();
+      closeModal();
+      return;
+    }
+
+    if (event.key === "Tab") {
+      const focusable = modalFocusableElements();
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+
+      if (!first) {
+        event.preventDefault();
+        modalPanel.focus();
+      } else if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    }
+    return;
+  }
+
+  if (event.key === "Escape" && nav.classList.contains("open")) {
+    event.preventDefault();
+    closeNavigation();
+    menuBtn.focus();
   }
 });
 
@@ -680,8 +802,10 @@ contactForm.addEventListener("submit", event => {
     field.input.setAttribute("aria-invalid", "false");
     field.error.textContent = "";
   });
+  contactFormStatus.classList.remove("success");
+  void contactFormStatus.offsetWidth;
   contactFormStatus.textContent =
-    "Your message passed this demonstration form. No email was sent or stored.";
+    "The form is complete. This was only a demonstration; no email was sent or stored.";
   contactFormStatus.classList.add("success");
 });
 
@@ -691,24 +815,39 @@ document
   .addEventListener("click", async () => {
     const email =
       "bautistaheinzmaxielle@gmail.com";
+    let copied = false;
 
     try {
       await navigator.clipboard.writeText(email);
+      copied = true;
     } catch {
       const ta = document.createElement("textarea");
       ta.value = email;
+      ta.readOnly = true;
+      ta.setAttribute("aria-hidden", "true");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
 
       document.body.appendChild(ta);
 
       ta.select();
-      document.execCommand("copy");
+      copied = document.execCommand("copy");
 
       ta.remove();
     }
 
-    toast.classList.add("show");
+    window.clearTimeout(toastTimer);
+    toast.classList.remove("show");
+    toast.textContent = "";
 
-    setTimeout(() => {
-      toast.classList.remove("show");
-    }, 1800);
+    requestAnimationFrame(() => {
+      toast.textContent = copied
+        ? "Email address copied to the clipboard."
+        : "The email address could not be copied.";
+      toast.classList.add("show");
+
+      toastTimer = window.setTimeout(() => {
+        toast.classList.remove("show");
+      }, 1800);
+    });
   });

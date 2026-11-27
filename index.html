@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <a class="skip-link" href="#mainContent">Skip to main content</a>
   <div class="noise"></div>
   <div class="cursor-glow" id="cursorGlow"></div>
 
@@ -22,8 +23,8 @@
       <span class="brand-text">HEINZ<span>.</span></span>
     </a>
 
-    <nav class="nav" id="nav">
-      <a href="#home" class="nav-link active">Home</a>
+    <nav class="nav" id="nav" aria-label="Primary navigation">
+      <a href="#home" class="nav-link active" aria-current="page">Home</a>
       <a href="#projects" class="nav-link">Projects</a>
       <a href="#about" class="nav-link">About</a>
       <a href="#skills" class="nav-link">Skills</a>
@@ -41,7 +42,7 @@
     </div>
   </header>
 
-  <main>
+  <main id="mainContent" tabindex="-1">
     <!-- HERO -->
     <section class="hero section" id="home">
       <div class="hero-grid">
@@ -54,15 +55,16 @@
           <p class="hero-kicker">FOURTH-YEAR IT STUDENT · DEVELOPER · BUILDER</p>
 
           <h1>
-            I BUILD
-            <span class="outline-word">SYSTEMS</span>
-            THAT <span class="accent-word">WORK.</span>
+            LEARNING
+            <span class="outline-word">BY</span>
+            <span class="accent-word">BUILDING.</span>
           </h1>
 
           <p class="hero-description">
-            I’m a fourth-year Information Technology student who enjoys exploring technology,
-            building practical digital solutions, and learning through hands-on experience.
-            I’m particularly interested in frontend development while continuing to explore other areas of IT.
+            Hi, I'm Heinz Maxielle M. Bautista, a fourth-year BS Information Technology student at
+            Buenavista Community College. I enjoy building applications, exploring different technologies,
+            and learning through hands-on projects. I'm particularly interested in frontend development,
+            but I'm also open to learning about other areas of IT.
           </p>
 
           <div class="hero-actions">
@@ -103,7 +105,7 @@
             <div class="visual-content">
               <div class="visual-number">01</div>
               <p class="visual-mini">CURRENT FOCUS</p>
-              <h2>BUILDING<br><span>REAL</span><br>SYSTEMS.</h2>
+              <h2>LEARNING<br><span>THROUGH</span><br>PROJECTS.</h2>
 
               <div class="orbit orbit-one"></div>
               <div class="orbit orbit-two"></div>
@@ -143,15 +145,15 @@
           <h2>SELECTED <span>WORK.</span></h2>
         </div>
         <p class="section-intro">
-          Projects that show how I approach software, hardware, data, and system integration.
+          Four projects involving web development, mobile development, databases, and IoT.
         </p>
       </div>
 
-      <div class="project-toolbar reveal">
-        <button class="filter-btn active" data-filter="all">All</button>
-        <button class="filter-btn" data-filter="web">Web</button>
-        <button class="filter-btn" data-filter="mobile">Mobile</button>
-        <button class="filter-btn" data-filter="iot">IoT</button>
+      <div class="project-toolbar reveal" role="group" aria-label="Filter projects">
+        <button class="filter-btn active" type="button" data-filter="all" aria-pressed="true">All</button>
+        <button class="filter-btn" type="button" data-filter="web" aria-pressed="false">Web</button>
+        <button class="filter-btn" type="button" data-filter="mobile" aria-pressed="false">Mobile</button>
+        <button class="filter-btn" type="button" data-filter="iot" aria-pressed="false">IoT</button>
       </div>
 
       <div class="project-grid" id="projectGrid"></div>
@@ -169,26 +171,21 @@
       <div class="about-grid">
         <div class="about-panel reveal">
           <p class="big-copy">
-            I like understanding how the whole system works—
-            <span>not just one screen or one function.</span>
+            I enjoy learning how technology works—
+            <span>then applying it to practical projects.</span>
           </p>
         </div>
 
         <div class="about-copy reveal">
           <p>
-            I am a fourth-year Bachelor of Science in Information Technology student at
-            Buenavista Community College. I enjoy exploring different technologies,
-            developing systems, and understanding how software and hardware work together.
+            I'm an IT student who enjoys understanding how technology works and applying what I learn
+            to practical projects. During my studies, I've worked on web applications, mobile applications,
+            databases, and IoT systems.
           </p>
           <p>
-            Through my academic and personal projects, I have gained practical experience in
-            web development, mobile applications, databases, and IoT integration. I am particularly
-            interested in frontend development, but I also enjoy exploring other areas of IT to
-            expand my knowledge and improve my skills.
-          </p>
-          <p>
-            I believe there is always something new to learn, and I look forward to gaining more
-            practical experience in a professional environment.
+            I enjoy exploring new tools, experimenting with different approaches, and learning from the
+            challenges I encounter. I'm currently looking for an internship where I can improve my skills,
+            gain workplace experience, and learn from others.
           </p>
 
           <div class="about-facts">
@@ -295,10 +292,10 @@
       <div class="section-heading reveal">
         <div>
           <p class="section-index">05 / GITHUB</p>
-          <h2>LATEST <span>REPOSITORIES.</span></h2>
+          <h2>PUBLIC <span>REPOSITORIES.</span></h2>
         </div>
         <p class="section-intro">
-          A compact view of recently updated public repositories from GitHub.
+          Recently updated public repositories from my GitHub profile.
         </p>
       </div>
 
@@ -317,10 +314,10 @@
     <section class="contact section" id="contact">
       <div class="contact-card reveal">
         <p class="section-index">06 / CONTACT</p>
-        <h2>GOT AN IDEA?<br><span>LET’S BUILD IT.</span></h2>
+        <h2>LET’S<br><span>CONNECT.</span></h2>
         <p>
-          I’m open to internships, collaboration, school projects, and opportunities
-          where I can keep learning while building practical systems.
+          I'm looking for internship opportunities where I can contribute, improve my skills,
+          and learn from a team.
         </p>
 
         <div class="contact-actions">
@@ -340,7 +337,7 @@
         <form class="contact-form" id="contactForm" novalidate>
           <div class="contact-form-heading">
             <p class="modal-label">DEMONSTRATION FORM</p>
-            <h3>Leave a message</h3>
+            <h3>Try the contact form</h3>
             <p>This form demonstrates validation only. It does not send an email or store your message.</p>
           </div>
 
@@ -364,7 +361,7 @@
             </div>
           </div>
 
-          <button class="btn btn-primary" type="submit">Validate message</button>
+          <button class="btn btn-primary" type="submit">Check message</button>
           <p class="form-status" id="contactFormStatus" role="status" aria-live="polite"></p>
         </form>
       </div>
@@ -378,10 +375,10 @@
   </footer>
 
   <!-- PROJECT MODAL -->
-  <div class="modal" id="projectModal" aria-hidden="true">
+  <div class="modal" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalDescription" aria-hidden="true">
     <div class="modal-backdrop" data-close-modal></div>
 
-    <div class="modal-panel">
+    <div class="modal-panel" tabindex="-1">
       <button class="modal-close" data-close-modal aria-label="Close project details">×</button>
       <p class="modal-index" id="modalIndex">PROJECT 01</p>
       <h2 id="modalTitle">Project title</h2>
@@ -402,7 +399,7 @@
     </div>
   </div>
 
-  <div class="toast" id="toast" role="status" aria-live="polite">Email copied.</div>
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true">Email address copied.</div>
 
   <script src="script.js"></script>
 </body>

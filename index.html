@@ -27,14 +27,15 @@
       <a href="#projects" class="nav-link">Projects</a>
       <a href="#about" class="nav-link">About</a>
       <a href="#skills" class="nav-link">Skills</a>
+      <a href="#repositories" class="nav-link">GitHub</a>
       <a href="#contact" class="nav-link">Contact</a>
     </nav>
 
     <div class="header-actions">
-      <button class="icon-btn" id="themeToggle" aria-label="Toggle theme" title="Toggle light/dark mode">
+      <button class="icon-btn" id="themeToggle" aria-label="Switch to dark theme" aria-pressed="false" title="Toggle light/dark mode">
         <span class="theme-icon">☼</span>
       </button>
-      <button class="menu-btn" id="menuBtn" aria-label="Open navigation">
+      <button class="menu-btn" id="menuBtn" aria-label="Open navigation" aria-controls="nav" aria-expanded="false">
         <span></span><span></span>
       </button>
     </div>
@@ -85,7 +86,7 @@
             </div>
             <div>
               <strong>IOT</strong>
-              <span>ESP32 · Arduino</span>
+              <span>ESP32 · Firebase</span>
             </div>
           </div>
         </div>
@@ -114,6 +115,14 @@
                 <span>MOBILE</span>
                 <span>IOT</span>
                 <span>DATABASE</span>
+              </div>
+
+              <div class="profile-card">
+                <img class="profile-image" id="profileImage" alt="Portrait of Heinz Maxielle M. Bautista" hidden>
+                <div class="profile-placeholder" id="profilePlaceholder" role="img" aria-label="Profile photograph placeholder">
+                  <strong>HMB</strong>
+                  <span>PROFILE PHOTO<br>COMING SOON</span>
+                </div>
               </div>
             </div>
           </div>
@@ -281,10 +290,33 @@
       </div>
     </section>
 
+    <!-- GITHUB REPOSITORIES -->
+    <section class="repositories section" id="repositories">
+      <div class="section-heading reveal">
+        <div>
+          <p class="section-index">05 / GITHUB</p>
+          <h2>LATEST <span>REPOSITORIES.</span></h2>
+        </div>
+        <p class="section-intro">
+          A compact view of recently updated public repositories from GitHub.
+        </p>
+      </div>
+
+      <div class="repository-toolbar reveal">
+        <a class="btn btn-ghost" href="https://github.com/bautistaheinzmaxielle-dot" target="_blank" rel="noreferrer">
+          View GitHub profile <span>↗</span>
+        </a>
+        <button class="btn btn-ghost" id="githubRetry" type="button">Refresh repositories</button>
+      </div>
+
+      <p class="repository-status reveal" id="githubStatus" role="status" aria-live="polite">Loading public repositories…</p>
+      <div class="repository-grid" id="githubGrid" aria-busy="true"></div>
+    </section>
+
     <!-- CONTACT -->
     <section class="contact section" id="contact">
       <div class="contact-card reveal">
-        <p class="section-index">05 / CONTACT</p>
+        <p class="section-index">06 / CONTACT</p>
         <h2>GOT AN IDEA?<br><span>LET’S BUILD IT.</span></h2>
         <p>
           I’m open to internships, collaboration, school projects, and opportunities
@@ -304,6 +336,37 @@
         </div>
 
         <div class="contact-email">bautistaheinzmaxielle@gmail.com</div>
+
+        <form class="contact-form" id="contactForm" novalidate>
+          <div class="contact-form-heading">
+            <p class="modal-label">DEMONSTRATION FORM</p>
+            <h3>Leave a message</h3>
+            <p>This form demonstrates validation only. It does not send an email or store your message.</p>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="contactName">Name</label>
+              <input id="contactName" name="name" type="text" autocomplete="name" required aria-describedby="contactNameError">
+              <span class="field-error" id="contactNameError"></span>
+            </div>
+
+            <div class="form-field">
+              <label for="contactEmail">Email</label>
+              <input id="contactEmail" name="email" type="email" autocomplete="email" required aria-describedby="contactEmailError">
+              <span class="field-error" id="contactEmailError"></span>
+            </div>
+
+            <div class="form-field form-field-wide">
+              <label for="contactMessage">Message</label>
+              <textarea id="contactMessage" name="message" rows="6" required aria-describedby="contactMessageError"></textarea>
+              <span class="field-error" id="contactMessageError"></span>
+            </div>
+          </div>
+
+          <button class="btn btn-primary" type="submit">Validate message</button>
+          <p class="form-status" id="contactFormStatus" role="status" aria-live="polite"></p>
+        </form>
       </div>
     </section>
   </main>
@@ -339,7 +402,7 @@
     </div>
   </div>
 
-  <div class="toast" id="toast">Email copied.</div>
+  <div class="toast" id="toast" role="status" aria-live="polite">Email copied.</div>
 
   <script src="script.js"></script>
 </body>

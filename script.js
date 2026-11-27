@@ -7,6 +7,10 @@ const navLinks = [...document.querySelectorAll(".nav-link")];
 const cursorGlow = document.getElementById("cursorGlow");
 const modal = document.getElementById("projectModal");
 const toast = document.getElementById("toast");
+const profileImageData = {
+  src: null,
+  alt: "Portrait of Heinz Maxielle M. Bautista"
+};
 
 const projectData = [
   {
@@ -95,14 +99,20 @@ function projectLinks(project, className) {
 function renderProjects() {
   const grid = document.getElementById("projectGrid");
 
-  grid.innerHTML = projectData.map((project, index) => `
+  grid.innerHTML = projectData.map((project, index) => {
+    const screenshot = project.screenshot
+      ? `<img class="project-image" src="${project.screenshot}" alt="${project.screenshotAlt || `${project.title} project screenshot`}" loading="lazy">`
+      : "";
+
+    return `
     <article class="project-card tilt-card reveal" data-category="${project.categories.join(" ")}" data-project="${project.id}">
       <div class="project-top">
         <span class="project-no">${String(index + 1).padStart(2, "0")}</span>
         <span class="project-type">${project.categoryLabel}</span>
       </div>
-      <div class="project-art ${project.artClass}" aria-hidden="true">
-        ${renderProjectArt(project)}
+      <div class="project-art ${project.artClass}">
+        ${screenshot}
+        <div class="project-fallback" aria-hidden="true"${project.screenshot ? " hidden" : ""}>${renderProjectArt(project)}</div>
       </div>
       <div class="project-content">
         <h3>${project.title}</h3>
@@ -116,7 +126,15 @@ function renderProjects() {
         </div>
       </div>
     </article>
-  `).join("");
+  `;
+  }).join("");
+
+  grid.querySelectorAll(".project-image").forEach(image => {
+    image.addEventListener("error", () => {
+      image.hidden = true;
+      image.nextElementSibling.hidden = false;
+    }, { once: true });
+  });
 
   document.getElementById("projectCount").textContent =
     String(projectData.length).padStart(2, "0");
@@ -124,12 +142,35 @@ function renderProjects() {
 
 renderProjects();
 
+function initializeProfileImage() {
+  const image = document.getElementById("profileImage");
+  const placeholder = document.getElementById("profilePlaceholder");
+
+  if (!profileImageData.src) return;
+
+  image.alt = profileImageData.alt;
+  image.addEventListener("load", () => {
+    image.hidden = false;
+    placeholder.hidden = true;
+  }, { once: true });
+  image.addEventListener("error", () => {
+    image.hidden = true;
+    placeholder.hidden = false;
+  }, { once: true });
+  image.src = profileImageData.src;
+}
+
+initializeProfileImage();
+
 /* THEME */
 const savedTheme = localStorage.getItem("heinz-theme");
-if (savedTheme === "light") body.classList.add("light");
+body.classList.toggle("light", savedTheme !== "dark");
 
 function updateThemeIcon() {
-  themeIcon.textContent = body.classList.contains("light") ? "☾" : "☼";
+  const isLight = body.classList.contains("light");
+  themeIcon.textContent = isLight ? "☾" : "☼";
+  themeToggle.setAttribute("aria-pressed", String(!isLight));
+  themeToggle.setAttribute("aria-label", isLight ? "Switch to dark theme" : "Switch to light theme");
 }
 updateThemeIcon();
 
@@ -146,12 +187,17 @@ themeToggle.addEventListener("click", () => {
 menuBtn.addEventListener("click", () => {
   menuBtn.classList.toggle("active");
   nav.classList.toggle("open");
+  const isOpen = nav.classList.contains("open");
+  menuBtn.setAttribute("aria-expanded", String(isOpen));
+  menuBtn.setAttribute("aria-label", isOpen ? "Close navigation" : "Open navigation");
 });
 
 navLinks.forEach(link => {
   link.addEventListener("click", () => {
     menuBtn.classList.remove("active");
     nav.classList.remove("open");
+    menuBtn.setAttribute("aria-expanded", "false");
+    menuBtn.setAttribute("aria-label", "Open navigation");
   });
 });
 
@@ -353,6 +399,290 @@ window.addEventListener("keydown", e => {
   if (e.key === "Escape") {
     closeModal();
   }
+});
+
+/* GITHUB REPOSITORIES */
+const githubUsername = "bautistaheinzmaxielle-dot";
+const githubApiUrl = `https://api.github.com/users/${githubUsername}/repos?sort=updated&per_page=6&type=owner`;
+const githubCacheKey = `github-repositories-${githubUsername}`;
+const githubCacheDuration = 30 * 60 * 1000;
+const githubGrid = document.getElementById("githubGrid");
+const githubStatus = document.getElementById("githubStatus");
+const githubRetry = document.getElementById("githubRetry");
+
+function setRepositoryState(message, state = "ready") {
+  githubStatus.textContent = message;
+  githubStatus.dataset.state = state;
+  githubGrid.setAttribute("aria-busy", String(state === "loading"));
+  githubRetry.disabled = state === "loading";
+}
+
+function safeGitHubUrl(value) {
+  try {
+    const url = new URL(value);
+    return url.protocol === "https:" && url.hostname === "github.com"
+      ? url.href
+      : null;
+  } catch {
+    return null;
+  }
+}
+
+function normalizeRepository(repository) {
+  if (!repository || typeof repository !== "object") return null;
+
+  const name = typeof repository.name === "string"
+    ? repository.name.trim()
+    : "";
+  const url = safeGitHubUrl(repository.html_url);
+  const updatedAt = new Date(repository.updated_at);
+
+  if (!name || !url || Number.isNaN(updatedAt.getTime())) return null;
+
+  return {
+    name,
+    description: typeof repository.description === "string"
+      ? repository.description.trim()
+      : "",
+    language: typeof repository.language === "string"
+      ? repository.language.trim()
+      : "",
+    url,
+    updatedAt: updatedAt.toISOString()
+  };
+}
+
+function readGitHubCache() {
+  try {
+    const cache = JSON.parse(localStorage.getItem(githubCacheKey));
+
+    if (
+      !cache ||
+      typeof cache.timestamp !== "number" ||
+      !Array.isArray(cache.repositories)
+    ) return null;
+
+    const repositories = cache.repositories
+      .map(normalizeRepository)
+      .filter(Boolean);
+
+    return {
+      timestamp: cache.timestamp,
+      repositories
+    };
+  } catch {
+    return null;
+  }
+}
+
+function writeGitHubCache(repositories) {
+  try {
+    localStorage.setItem(githubCacheKey, JSON.stringify({
+      timestamp: Date.now(),
+      repositories: repositories.map(repository => ({
+        name: repository.name,
+        description: repository.description,
+        language: repository.language,
+        html_url: repository.url,
+        updated_at: repository.updatedAt
+      }))
+    }));
+  } catch {
+    // The repository list can still render when storage is unavailable.
+  }
+}
+
+function createRepositoryCard(repository) {
+  const article = document.createElement("article");
+  article.className = "repository-card reveal visible";
+
+  const title = document.createElement("h3");
+  title.textContent = repository.name;
+
+  const description = document.createElement("p");
+  description.textContent = repository.description || "No description provided.";
+
+  const meta = document.createElement("div");
+  meta.className = "repository-meta";
+
+  const language = document.createElement("span");
+  language.textContent = repository.language || "Language not specified";
+
+  const updated = document.createElement("time");
+  updated.dateTime = repository.updatedAt;
+  updated.textContent = `Updated ${new Intl.DateTimeFormat("en-PH", {
+    dateStyle: "medium"
+  }).format(new Date(repository.updatedAt))}`;
+
+  const link = document.createElement("a");
+  link.className = "repository-link";
+  link.href = repository.url;
+  link.target = "_blank";
+  link.rel = "noreferrer";
+  link.textContent = "View repository ↗";
+
+  meta.append(language, updated);
+  article.append(title, description, meta, link);
+  return article;
+}
+
+function renderRepositories(repositories, source = "live") {
+  githubGrid.replaceChildren();
+
+  if (!repositories.length) {
+    setRepositoryState("No public repositories are available to display.", "empty");
+    return;
+  }
+
+  const fragment = document.createDocumentFragment();
+  repositories.forEach(repository => {
+    fragment.appendChild(createRepositoryCard(repository));
+  });
+  githubGrid.appendChild(fragment);
+
+  const suffix = source === "cache" ? " Cached results are being shown." : "";
+  setRepositoryState(`${repositories.length} public repositories loaded.${suffix}`);
+}
+
+function rateLimitMessage(response) {
+  const resetValue = Number(response.headers.get("x-ratelimit-reset"));
+
+  if (Number.isFinite(resetValue) && resetValue > 0) {
+    const resetTime = new Intl.DateTimeFormat("en-PH", {
+      dateStyle: "medium",
+      timeStyle: "short"
+    }).format(new Date(resetValue * 1000));
+    return `GitHub's public API rate limit was reached. Try again after ${resetTime}.`;
+  }
+
+  return "GitHub's public API rate limit was reached. Please try again later.";
+}
+
+async function loadGitHubRepositories({ force = false, fetcher = fetch } = {}) {
+  const cache = readGitHubCache();
+  const cacheIsFresh = cache && Date.now() - cache.timestamp < githubCacheDuration;
+
+  if (!force && cacheIsFresh) {
+    renderRepositories(cache.repositories, "cache");
+    return;
+  }
+
+  githubGrid.replaceChildren();
+  setRepositoryState("Loading public repositories…", "loading");
+
+  try {
+    const response = await fetcher(githubApiUrl, {
+      headers: {
+        Accept: "application/vnd.github+json",
+        "X-GitHub-Api-Version": "2022-11-28"
+      }
+    });
+
+    if (response.status === 403 || response.status === 429) {
+      throw new Error(rateLimitMessage(response));
+    }
+
+    if (!response.ok) {
+      throw new Error(`GitHub repositories are unavailable (HTTP ${response.status}).`);
+    }
+
+    const payload = await response.json();
+    if (!Array.isArray(payload)) {
+      throw new Error("GitHub returned an unexpected response.");
+    }
+
+    const repositories = payload
+      .map(normalizeRepository)
+      .filter(Boolean)
+      .slice(0, 6);
+
+    writeGitHubCache(repositories);
+    renderRepositories(repositories);
+  } catch (error) {
+    const message = error instanceof Error
+      ? error.message
+      : "GitHub repositories could not be loaded.";
+    setRepositoryState(message, "error");
+  }
+}
+
+githubRetry.addEventListener("click", () => {
+  loadGitHubRepositories({ force: true });
+});
+
+loadGitHubRepositories();
+
+/* CONTACT FORM */
+const contactForm = document.getElementById("contactForm");
+const contactFormStatus = document.getElementById("contactFormStatus");
+const contactFields = [
+  {
+    input: document.getElementById("contactName"),
+    error: document.getElementById("contactNameError"),
+    emptyMessage: "Please enter your name."
+  },
+  {
+    input: document.getElementById("contactEmail"),
+    error: document.getElementById("contactEmailError"),
+    emptyMessage: "Please enter your email address."
+  },
+  {
+    input: document.getElementById("contactMessage"),
+    error: document.getElementById("contactMessageError"),
+    emptyMessage: "Please enter a message."
+  }
+];
+
+function validateContactField(field) {
+  const value = field.input.value.trim();
+  let message = "";
+
+  if (!value) {
+    message = field.emptyMessage;
+  } else if (
+    field.input.type === "email" &&
+    !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)
+  ) {
+    message = "Please enter a valid email address.";
+  }
+
+  field.input.setCustomValidity(message);
+  field.input.setAttribute("aria-invalid", String(Boolean(message)));
+  field.error.textContent = message;
+  return !message;
+}
+
+contactFields.forEach(field => {
+  field.input.addEventListener("input", () => {
+    validateContactField(field);
+    contactFormStatus.textContent = "";
+    contactFormStatus.classList.remove("success");
+  });
+});
+
+contactForm.addEventListener("submit", event => {
+  event.preventDefault();
+
+  const isValid = contactFields
+    .map(validateContactField)
+    .every(Boolean);
+
+  if (!isValid) {
+    contactFormStatus.textContent = "Please correct the highlighted fields.";
+    contactFormStatus.classList.remove("success");
+    contactFields.find(field => !field.input.validity.valid)?.input.focus();
+    return;
+  }
+
+  contactForm.reset();
+  contactFields.forEach(field => {
+    field.input.setCustomValidity("");
+    field.input.setAttribute("aria-invalid", "false");
+    field.error.textContent = "";
+  });
+  contactFormStatus.textContent =
+    "Your message passed this demonstration form. No email was sent or stored.";
+  contactFormStatus.classList.add("success");
 });
 
 /* COPY EMAIL */

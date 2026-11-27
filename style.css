@@ -1261,18 +1261,23 @@ body:hover .cursor-glow {
   max-width: 1500px;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(12, minmax(0, 1fr));
   border-top: 1px solid var(--line);
   border-left: 1px solid var(--line);
 }
 
 .skill-group {
+  grid-column: span 3;
   min-height: 340px;
   padding: 28px;
   border-right: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
   background: var(--surface);
   position: relative;
+}
+
+.skill-group:nth-last-child(-n + 3) {
+  grid-column: span 4;
 }
 
 .skill-number {
@@ -1301,12 +1306,6 @@ body:hover .cursor-glow {
   color: var(--muted);
   font-size: .78rem;
   transition: transform .2s ease, border-color .2s ease, color .2s ease;
-}
-
-.skill-pending {
-  margin: 0;
-  color: var(--muted);
-  line-height: 1.7;
 }
 
 .repository-toolbar {
@@ -1541,6 +1540,13 @@ body:hover .cursor-glow {
   animation: successFeedback .5s cubic-bezier(.22, 1, .36, 1);
 }
 
+.contact-card > .form-notice {
+  max-width: 720px;
+  margin: 16px 0 0;
+  font-size: .78rem;
+  line-height: 1.6;
+}
+
 @keyframes successFeedback {
   from {
     opacity: 0;
@@ -1752,6 +1758,11 @@ footer a:hover {
 
   .skills-grid {
     grid-template-columns: 1fr;
+  }
+
+  .skill-group,
+  .skill-group:nth-last-child(-n + 3) {
+    grid-column: 1 / -1;
   }
 
   .repository-grid {

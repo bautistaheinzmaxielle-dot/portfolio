@@ -241,6 +241,7 @@
             <span>Tailwind CSS</span>
             <span>PHP</span>
             <span>Laravel</span>
+            <span>PWA</span>
           </div>
         </div>
 
@@ -250,7 +251,6 @@
           <div class="skill-list">
             <span>Flutter</span>
             <span>Dart</span>
-            <span>PWA</span>
           </div>
         </div>
 
@@ -258,34 +258,56 @@
           <span class="skill-number">03</span>
           <h3>Databases</h3>
           <div class="skill-list">
-            <span>Firebase</span>
+            <span>MySQL</span>
             <span>PostgreSQL</span>
             <span>MariaDB</span>
-            <span>MySQL</span>
+            <span>Firebase</span>
           </div>
         </div>
 
         <div class="skill-group reveal">
           <span class="skill-number">04</span>
-          <h3>Hardware and IoT</h3>
+          <h3>Hardware &amp; IoT</h3>
           <div class="skill-list">
             <span>ESP32</span>
+            <span>Arduino</span>
             <span>C++</span>
-            <span>IoT Integration</span>
+            <span>Sensor Integration</span>
           </div>
         </div>
 
         <div class="skill-group reveal">
           <span class="skill-number">05</span>
-          <h3>IT Support and Networking</h3>
-          <p class="skill-pending">Skills pending confirmation.</p>
+          <h3>IT Support &amp; Networking</h3>
+          <div class="skill-list">
+            <span>Computer Systems Servicing</span>
+            <span>Basic Computer Troubleshooting</span>
+            <span>Networking Fundamentals</span>
+            <span>Basic Windows Server</span>
+            <span>Client-Server Configuration</span>
+          </div>
         </div>
 
         <div class="skill-group reveal">
           <span class="skill-number">06</span>
           <h3>Development Tools</h3>
           <div class="skill-list">
+            <span>Git</span>
+            <span>GitHub</span>
+            <span>XAMPP</span>
             <span>Vite</span>
+            <span>AI-Assisted Development</span>
+          </div>
+        </div>
+
+        <div class="skill-group reveal">
+          <span class="skill-number">07</span>
+          <h3>Office &amp; Design Tools</h3>
+          <div class="skill-list">
+            <span>Microsoft Word</span>
+            <span>Microsoft Excel</span>
+            <span>Microsoft PowerPoint</span>
+            <span>Canva</span>
           </div>
         </div>
       </div>
@@ -338,36 +360,36 @@
 
         <div class="contact-email">bautistaheinzmaxielle@gmail.com</div>
 
-        <form class="contact-form" id="contactForm" novalidate>
+        <form class="contact-form" id="contactForm" novalidate aria-describedby="contactFormNotice">
           <div class="contact-form-heading">
-            <p class="modal-label">DEMONSTRATION FORM</p>
-            <h3>Try the contact form</h3>
-            <p>This form demonstrates validation only. It does not send an email or store your message.</p>
+            <h3>Get in touch</h3>
+            <p>Have a question or an internship opportunity? Feel free to reach out.</p>
           </div>
 
           <div class="form-grid">
             <div class="form-field">
               <label for="contactName">Name</label>
-              <input id="contactName" name="name" type="text" autocomplete="name" required aria-describedby="contactNameError">
+              <input id="contactName" name="name" type="text" autocomplete="name" placeholder="Your name" required aria-describedby="contactNameError">
               <span class="field-error" id="contactNameError"></span>
             </div>
 
             <div class="form-field">
               <label for="contactEmail">Email</label>
-              <input id="contactEmail" name="email" type="email" autocomplete="email" required aria-describedby="contactEmailError">
+              <input id="contactEmail" name="email" type="email" autocomplete="email" placeholder="Your email address" required aria-describedby="contactEmailError">
               <span class="field-error" id="contactEmailError"></span>
             </div>
 
             <div class="form-field form-field-wide">
               <label for="contactMessage">Message</label>
-              <textarea id="contactMessage" name="message" rows="6" required aria-describedby="contactMessageError"></textarea>
+              <textarea id="contactMessage" name="message" rows="6" placeholder="Write your message here..." required aria-describedby="contactMessageError"></textarea>
               <span class="field-error" id="contactMessageError"></span>
             </div>
           </div>
 
-          <button class="btn btn-primary" type="submit">Check message</button>
+          <button class="btn btn-primary" type="submit">Submit message</button>
           <p class="form-status" id="contactFormStatus" role="status" aria-live="polite"></p>
         </form>
+        <p class="form-notice" id="contactFormNotice">This form is for demonstration purposes. For direct inquiries, please contact me via email.</p>
       </div>
     </section>
   </main>

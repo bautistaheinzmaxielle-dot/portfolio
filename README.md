@@ -60,4 +60,4 @@ The repository section reads public repositories for `bautistaheinzmaxielle-dot`
 
 ## Live deployment
 
-Pending. A public deployment URL will be added during the submission phase.
+https://portfolio-gamerhype085-3590.vercel.app

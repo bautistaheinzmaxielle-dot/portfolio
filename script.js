@@ -851,7 +851,7 @@ contactForm.addEventListener("submit", event => {
   contactFormStatus.classList.remove("success");
   void contactFormStatus.offsetWidth;
   contactFormStatus.textContent =
-    "The form is complete. This was only a demonstration; no email was sent or stored.";
+    "Message validated successfully. For direct inquiries, please contact me via email.";
   contactFormStatus.classList.add("success");
 });
 
